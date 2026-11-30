@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>CreatorCSV Local Lite — Free Offline Gumroad CSV Cleaner</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --text: #0f172a; --muted: #526074; --border: #d8e1ec;
+    --primary: #1d4ed8; --primary-hover: #1e40af; --accent: #0f766e;
+    --warn-bg: #fffbeb; --warn-border: #f59e0b; --warn-text: #92400e;
+    --ok-bg: #ecfdf5; --ok-text: #065f46;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  header { background: linear-gradient(135deg, #0b1120 0%, #1e3a8a 100%); color: #fff; padding: 20px 24px; border-bottom: 3px solid #38bdf8; }
+  .header-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .header-inner h1 { margin: 0; font-size: 1.35rem; }
+  .header-inner p { margin: 4px 0 0; font-size: 0.86rem; color: #cbd5e1; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 0.74rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); }
+  .badge.safe { background: rgba(16,185,129,0.2); border-color: #34d399; color: #d1fae5; }
+  main { max-width: 1180px; margin: 20px auto 40px; padding: 0 16px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 900px) { .grid-2 { grid-template-columns: 1.35fr 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
+  .card h2 { margin: 0 0 12px; font-size: 1.02rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .dropzone { border: 2px dashed #93c5fd; background: #eff6ff; border-radius: 10px; padding: 26px 16px; text-align: center; cursor: pointer; }
+  .dropzone.dragover { background: #dbeafe; border-color: var(--primary); }
+  .dropzone strong { display: block; color: #1e3a8a; }
+  .dropzone span { font-size: 0.84rem; color: var(--muted); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  button { cursor: pointer; border: 1px solid var(--border); background: #fff; color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; }
+  button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  button.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.danger { color: #991b1b; border-color: #fecaca; background: #fff5f5; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .file-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .file-chip { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc; font-size: 0.84rem; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #e0e7ff; color: #3730a3; }
+  .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  label.field { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+  input, select { padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .kpi .label { font-size: 0.75rem; color: var(--muted); }
+  .kpi .val { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
+  .alert { padding: 10px 14px; border-radius: 8px; font-size: 0.83rem; margin-bottom: 10px; border: 1px solid var(--warn-border); background: var(--warn-bg); color: var(--warn-text); }
+  .alert.ok { border-color: #34d399; background: var(--ok-bg); color: var(--ok-text); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  th { background: #f1f5f9; font-weight: 700; color: #334155; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .disclaimer { margin-top: 20px; padding: 14px 16px; background: #f1f5f9; border-radius: 10px; font-size: 0.78rem; color: #475569; }
+  .hidden { display: none !important; }
+
+  .upsell-box { margin-top: 18px; padding: 18px 20px; border-radius: 12px; background: linear-gradient(135deg, #0b1120 0%, #1e3a8a 100%); color: #fff; border: 1px solid #38bdf8; box-shadow: 0 6px 18px rgba(15,23,42,0.12); }
+  .upsell-box h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; }
+  .upsell-box p { margin: 0 0 14px; font-size: 0.86rem; color: #dbeafe; line-height: 1.55; }
+  .upsell-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn-cta-pro { display: inline-block; background: #10b981; color: #052e16; text-decoration: none; padding: 11px 18px; border-radius: 8px; font-weight: 800; font-size: 0.9rem; border: 1px solid #34d399; }
+  .btn-cta-pro:hover { background: #34d399; }
+  .btn-cta-sec { display: inline-block; background: rgba(255,255,255,0.12); color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 0.86rem; border: 1px solid rgba(255,255,255,0.3); }
+  .demo-banner { background: #ecfdf5; border: 1px solid #34d399; color: #065f46; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.84rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .demo-banner a { color: #065f46; font-weight: 800; }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>CreatorCSV Local Lite — Free Offline Gumroad CSV Cleaner</h1>
+      <p>Clean Gumroad Sales CSVs (Fee Split & Refund Check) 100% Offline in Your Browser</p>
+    </div>
+    <div class="badges">
+      <span class="badge">FREE LITE EDITION (GUMROAD ONLY)</span>
+      <span class="badge safe">ZERO CLOUD UPLOADS (CSP LOCKED)</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="demo-banner">
+    <span><strong>Live 1-Click Offline Demo (Free Lite):</strong> Click <em>"Load Sample Data"</em> or drop your own Gumroad CSV below. 100% browser-local (<code>CSP default-src 'none'</code>).</span>
+    <a href="https://mscassist.gumroad.com/l/ubtuhq" target="_blank" rel="noopener noreferrer">Get Full Pro Edition ($29 One-Time) →</a>
+  </div>
+  <div class="grid grid-2">
+    <section class="card">
+      <h2><span>1. Drop Your Sales CSV Files</span><button id="btnSample" type="button">Load Sample Data</button></h2>
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <strong>Drag & Drop CSV files here (or click to browse)</strong>
+        <span>Lite Edition supports Gumroad Sales CSV</span>
+        <input id="fileInput" type="file" accept=".csv,text/csv"  class="hidden">
+      </div>
+      <div class="btn-row"><button id="btnClear" type="button" class="danger">Clear All</button></div>
+      <div id="fileList" class="file-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Export & Currency Settings</h2>
+      <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">Free Lite Edition reconciles Gumroad sales in USD. Upgrade to <strong>CreatorCSV Local Pro ($29 one-time)</strong> for Patreon, Stripe, Etsy, Custom Column Mapping, Multi-Currency FX, and QuickBooks / Xero / Wave exports.</p>
+    </section>
+  </div>
+
+  
+
+  <section class="card" style="margin-top:16px;">
+    <h2>3. Reconciled Summary & Export</h2>
+    <div id="alerts"></div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="label">Transactions</div><div class="val" id="kpiCount">0</div></div>
+      <div class="kpi"><div class="label">Gross Revenue</div><div class="val" id="kpiGross">$0.00</div></div>
+      <div class="kpi"><div class="label">Platform & Processing Fees</div><div class="val" id="kpiFee">$0.00</div></div>
+      <div class="kpi"><div class="label">Net Payout</div><div class="val" id="kpiNet">$0.00</div></div>
+    </div>
+    <div class="btn-row" style="margin-bottom:14px;">
+      <button id="btnExportUnified" type="button" class="primary" disabled>Download Tax-Ready Ledger CSV</button>
+      <button type="button" disabled>QuickBooks CSV (Pro)</button><button type="button" disabled>Xero CSV (Pro)</button><button type="button" disabled>Wave CSV (Pro)</button>
+    </div>
+    <h3 style="font-size:0.92rem; margin:14px 0 8px;">Monthly Summary by Platform</h3>
+    <div class="table-wrap"><table><thead><tr><th>Month</th><th>Platform</th><th class="num">Count</th><th class="num">Gross</th><th class="num">Fees</th><th class="num">Net</th></tr></thead><tbody id="summaryTbody"><tr><td colspan="6" style="text-align:center; color:var(--muted);">No data loaded</td></tr></tbody></table></div>
+    <h3 style="font-size:0.92rem; margin:16px 0 8px;">Transaction Preview (First 50)</h3>
+    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Platform</th><th>ID</th><th>Orig Cur</th><th class="num">Orig Gross</th><th class="num">Gross</th><th class="num">Fee</th><th class="num">Net</th><th>Description</th></tr></thead><tbody id="detailTbody"><tr><td colspan="9" style="text-align:center; color:var(--muted);">No records</td></tr></tbody></table></div>
+  </section>
+
+  <section class="upsell-box">
+    <h3>Need Patreon, Stripe, Etsy, Multi-Currency FX & QuickBooks / Xero / Wave Exports?</h3>
+    <p>
+      Upgrade to <strong>CreatorCSV Local Pro ($29 one-time — zero monthly subscriptions)</strong> to reconcile
+      <strong>Gumroad + Patreon + Stripe (auto-excludes bank payouts) + Etsy + Universal Custom Column Mapper</strong>
+      in one single offline HTML file, with daily historical FX rates and 1-click QuickBooks Online, Xero, and Wave CSV exports.
+    </p>
+    <div class="upsell-actions">
+      <a class="btn-cta-pro" href="https://mscassist.gumroad.com/l/ubtuhq" target="_blank" rel="noopener noreferrer">Get CreatorCSV Local Pro ($29 One-Time) on Gumroad →</a>
+      <a class="btn-cta-sec" href="#dropzone">Keep Testing Free Gumroad Demo ↑</a>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    <strong>Privacy & Legal Disclaimer:</strong><br>
+    1. <strong>Zero Network Transmission</strong>: This single HTML file enforces <code>Content-Security-Policy: default-src 'none'</code>. Your financial CSV files stay strictly on your own computer and work completely offline.<br>
+    2. <strong>Not Tax Advice</strong>: This software is strictly a CSV formatting and aggregation utility. Always verify imported ledger totals, tax treatments, and FX accounting methods with a qualified CPA or tax professional before filing.
+  </div>
+</main>
+<script>
+(function() {
+/**
+ * CreatorCSV Local Pro (Global English Edition) — Core Pure JS Engine
+ * Zero external dependencies. 100% offline single-HTML compatible.
+ *
+ * Platforms: Gumroad, Patreon, Stripe, Etsy, Lemon Squeezy + Universal Custom Column Mapper
+ * Exports  : QuickBooks Online CSV, Xero Accounting CSV, Wave CSV, Tax-Ready Unified Ledger CSV
+ *
+ * Disclaimer: Pure CSV data formatting & currency aggregation utility. Not tax or accounting advice.
+ */
+
+const PRODUCT_VERSION = "1.0.0-en";
+
+// ============================================================================
+// 1. UTF-8 / BOM Decoding & RFC 4180 CSV Parser / Serializer
+// ============================================================================
+
+function decodeCsvBytes(input) {
+  const bytes = input instanceof Uint8Array ? input : new Uint8Array(input);
+  if (bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
+    return { text: new TextDecoder("utf-8").decode(bytes.subarray(3)), encoding: "utf-8-bom" };
+  }
+  try {
+    return { text: new TextDecoder("utf-8", { fatal: true }).decode(bytes), encoding: "utf-8" };
+  } catch {
+    return { text: new TextDecoder("windows-1252").decode(bytes), encoding: "windows-1252" };
+  }
+}
+
+function parseCsvText(text) {
+  const normalized = String(text || "")
+    .replace(/^\uFEFF/, "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n");
+
+  const rows = [];
+  let row = [];
+  let field = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < normalized.length; i++) {
+    const ch = normalized[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (normalized[i + 1] === '"') {
+          field += '"';
+          i += 1;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      row.push(field);
+      field = "";
+    } else if (ch === "\n") {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else {
+      field += ch;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+
+  const nonEmpty = rows.filter((r) => r.some((cell) => String(cell).trim() !== ""));
+  if (nonEmpty.length === 0) return { headers: [], rows: [] };
+
+  const headers = nonEmpty[0].map((h) => String(h).trim());
+  const dataRows = nonEmpty.slice(1).map((r) => {
+    const obj = {};
+    for (let i = 0; i < headers.length; i++) {
+      obj[headers[i]] = r[i] !== undefined ? String(r[i]).trim() : "";
+    }
+    return obj;
+  });
+
+  return { headers, rows: dataRows };
+}
+
+function escapeCsvCell(value) {
+  const s = value === null || value === undefined ? "" : String(value);
+  if (/[",\r\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+  return s;
+}
+
+function toCsvString(matrix) {
+  return matrix.map((row) => row.map(escapeCsvCell).join(",")).join("\r\n") + "\r\n";
+}
+
+// ============================================================================
+// 2. Number, Date & Multi-Currency FX Utilities
+// ============================================================================
+
+function parseNumber(raw) {
+  if (raw === null || raw === undefined) return 0;
+  const cleaned = String(raw)
+    .replace(/[$€£¥,\s]/g, "")
+    .replace(/^\((.+)\)$/, "-$1")
+    .trim();
+  if (!cleaned) return 0;
+  const n = Number(cleaned);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function normalizeDateIso(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+
+  // YYYY-MM-DD or YYYY/MM/DD (with optional time)
+  let m = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+  if (m) return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+
+  // YYYY-MM (Patreon Monthly) -> end of month
+  m = s.match(/^(\d{4})[\/\-](\d{1,2})$/);
+  if (m) {
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const lastDay = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+    return `${y}-${String(mo).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`;
+  }
+
+  // MM/DD/YYYY (US standard)
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (m) return `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
+
+  // Month DD, YYYY (e.g. Jan 15, 2026)
+  const parsed = new Date(s);
+  if (!Number.isNaN(parsed.getTime())) {
+    const y = parsed.getUTCFullYear();
+    const mo = String(parsed.getUTCMonth() + 1).padStart(2, "0");
+    const d = String(parsed.getUTCDate()).padStart(2, "0");
+    return `${y}-${mo}-${d}`;
+  }
+  return s;
+}
+
+function roundCurrency(value, baseCurrency = "USD") {
+  if (!Number.isFinite(value)) return 0;
+  if (baseCurrency === "JPY") return Math.round(value);
+  return Math.round(value * 100) / 100;
+}
+
+/**
+ * Parse historical FX rates CSV: Date,EUR,GBP,CAD,AUD,JPY (rates expressed as: 1 unit of foreign = X baseCurrency)
+ */
+function parseFxRateCsv(text) {
+  const { headers, rows } = parseCsvText(text);
+  const ratesByCurrency = {};
+  if (headers.length === 0) return ratesByCurrency;
+
+  const dateCol = findCol(headers, ["date", "day", "timestamp"]);
+  if (!dateCol) return ratesByCurrency;
+
+  for (const h of headers) {
+    if (h === dateCol) continue;
+    const cur = h.toUpperCase().replace(/[^A-Z]/g, "");
+    if (cur.length === 3) {
+      ratesByCurrency[cur] = new Map();
+      for (const r of rows) {
+        const d = normalizeDateIso(r[dateCol]);
+        const val = parseNumber(r[h]);
+        if (d && val > 0) ratesByCurrency[cur].set(d, val);
+      }
+    }
+  }
+  return ratesByCurrency;
+}
+
+function lookupFxRate(dateIso, fromCurrency, fxConfig = {}) {
+  const base = String(fxConfig.baseCurrency || "USD").toUpperCase();
+  const cur = String(fromCurrency || base).toUpperCase();
+  if (cur === base) return { rate: 1, source: base };
+
+  const table = fxConfig.fxRates && fxConfig.fxRates[cur];
+  if (table && table.size > 0 && /^\d{4}-\d{2}-\d{2}$/.test(dateIso)) {
+    if (table.has(dateIso)) return { rate: table.get(dateIso), source: `FX(${dateIso})` };
+    const [y, m, d] = dateIso.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    for (let offset = 1; offset <= 10; offset++) {
+      const prev = new Date(dt.getTime() - offset * 86400000);
+      const key = `${prev.getUTCFullYear()}-${String(prev.getUTCMonth() + 1).padStart(2, "0")}-${String(prev.getUTCDate()).padStart(2, "0")}`;
+      if (table.has(key)) return { rate: table.get(key), source: `FX prev-day(${key})` };
+    }
+  }
+
+  // Fallback fixed rates (expressed in units of baseCurrency per 1 foreign unit)
+  const fixed = fxConfig.fixedRates || {
+    USD: 1.0,
+    EUR: 1.08,
+    GBP: 1.27,
+    CAD: 0.72,
+    AUD: 0.65,
+    JPY: 0.0067,
+  };
+  if (fixed[cur] && Number(fixed[cur]) > 0) {
+    return { rate: Number(fixed[cur]), source: `Fixed(${fixed[cur]})` };
+  }
+  return { rate: null, source: "MISSING_RATE" };
+}
+
+// ============================================================================
+// 3. Platform Auto-Detection & Parsers (Gumroad / Patreon / Stripe / Etsy / Custom)
+// ============================================================================
+
+function findCol(headers, candidates) {
+  const lowerMap = new Map(headers.map((h) => [h.toLowerCase().trim(), h]));
+  for (const c of candidates) {
+    const exact = lowerMap.get(c.toLowerCase());
+    if (exact) return exact;
+  }
+  for (const c of candidates) {
+    const lc = c.toLowerCase();
+    for (const h of headers) {
+      if (h.toLowerCase().includes(lc)) return h;
+    }
+  }
+  return null;
+}
+
+function detectPlatformEn(headers) {
+  const joined = headers.map((h) => h.toLowerCase()).join(" | ");
+  if (
+    joined.includes("gumroad fee") ||
+    (joined.includes("purchase id") && joined.includes("item name"))
+  ) {
+    return "gumroad";
+  }
+  if (
+    joined.includes("finalized earnings") ||
+    joined.includes("payout fees") ||
+    joined.includes("total payout")
+  ) {
+    return "patreon";
+  }
+  if (
+    (joined.includes("balance transaction") || joined.includes("created (utc)")) &&
+    joined.includes("fee") &&
+    joined.includes("net")
+  ) {
+    return "stripe";
+  }
+  if (
+    joined.includes("order net") ||
+    (joined.includes("sale date") && joined.includes("order id") && joined.includes("card processing fees"))
+  ) {
+    return "etsy";
+  }
+  if (joined.includes("lemon squeezy") || (joined.includes("identifier") && joined.includes("subtotal"))) {
+    return "lemonsqueezy";
+  }
+  return "custom";
+}
+
+function parseGumroadEn(headers, rows) {
+  const idCol = findCol(headers, ["Purchase ID", "Sale ID", "Order ID"]);
+  const dateCol = findCol(headers, ["Created At", "Purchase Date", "Date"]);
+  const itemCol = findCol(headers, ["Item Name", "Product Name", "Product"]);
+  const grossCol = findCol(headers, ["Price ($)", "Gross Total", "Price", "Total"]);
+  const feeCol = findCol(headers, ["Gumroad Fee ($)", "Gumroad Fee", "Fee"]);
+  const taxCol = findCol(headers, ["Tax ($)", "Tax", "VAT"]);
+  const netCol = findCol(headers, ["Net Total ($)", "Net Total", "Net"]);
+  const curCol = findCol(headers, ["Currency", "Payout Currency"]);
+  const refundedCol = findCol(headers, ["Refunded"]);
+
+  const warnings = [];
+  const records = [];
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    const refunded = refundedCol && /^(true|yes|1)$/i.test(String(r[refundedCol] || "").trim());
+    const gross = parseNumber(grossCol ? r[grossCol] : 0);
+    const fee = Math.abs(parseNumber(feeCol ? r[feeCol] : 0));
+    const tax = Math.abs(parseNumber(taxCol ? r[taxCol] : 0));
+    const net = netCol && r[netCol] !== "" ? parseNumber(r[netCol]) : gross - fee - tax;
+    const cur =
+      curCol && r[curCol] && /^[A-Za-z]{3}$/.test(r[curCol]) ? r[curCol].toUpperCase() : "USD";
+
+    if (refunded && gross > 0) {
+      warnings.push(`Gumroad row ${i + 2} (${idCol ? r[idCol] : "N/A"}) is flagged Refunded=true; excluded as $0 net revenue.`);
+    }
+
+    records.push({
+      id: (idCol && r[idCol]) || `GR-${i + 1}`,
+      platform: "Gumroad",
+      date: normalizeDateIso(dateCol ? r[dateCol] : ""),
+      currency: cur,
+      grossOriginal: refunded && gross > 0 ? 0 : gross,
+      feeOriginal: refunded && gross > 0 ? 0 : fee,
+      taxOriginal: refunded && gross > 0 ? 0 : tax,
+      netOriginal: refunded && gross > 0 ? 0 : net,
+      item: (itemCol && r[itemCol]) || "Gumroad Sale",
+      note: refunded ? "Refunded" : "",
+    });
+  }
+  return { records, warnings };
+}
+
+function parsePatreonEn(headers, rows) {
+  const dateCol = findCol(headers, ["Month", "Date", "Timestamp"]);
+  const curCol = findCol(headers, ["Currency"]);
+  const grossCol = findCol(headers, ["Finalized earnings", "Gross Amount", "Gross"]);
+  const feeCol = findCol(headers, ["Payout fees", "Fees", "Platform Fee"]);
+  const netCol = findCol(headers, ["Total payout", "Net Amount", "Net"]);
+
+  const records = rows.map((r, i) => {
+    const gross = parseNumber(grossCol ? r[grossCol] : 0);
+    const fee = Math.abs(parseNumber(feeCol ? r[feeCol] : 0));
+    const net = netCol && r[netCol] !== "" ? parseNumber(r[netCol]) : gross - fee;
+    const cur =
+      curCol && r[curCol] && /^[A-Za-z]{3}$/.test(r[curCol]) ? r[curCol].toUpperCase() : "USD";
+    return {
+      id: `PAT-${i + 1}`,
+      platform: "Patreon",
+      date: normalizeDateIso(dateCol ? r[dateCol] : ""),
+      currency: cur,
+      grossOriginal: gross,
+      feeOriginal: fee,
+      taxOriginal: 0,
+      netOriginal: net,
+      item: "Patreon Creator Payout",
+      note: "",
+    };
+  });
+  return { records, warnings: [] };
+}
+
+function parseStripeEn(headers, rows) {
+  const idCol = findCol(headers, ["id", "Balance Transaction ID", "PaymentIntent ID"]);
+  const dateCol = findCol(headers, ["Created (UTC)", "Created date (UTC)", "Created", "Date"]);
+  const curCol = findCol(headers, ["Currency"]);
+  const grossCol = findCol(headers, ["Amount", "Gross"]);
+  const feeCol = findCol(headers, ["Fee"]);
+  const netCol = findCol(headers, ["Net"]);
+  const descCol = findCol(headers, ["Description", "Type"]);
+  const typeCol = findCol(headers, ["Type"]);
+
+  const warnings = [];
+  const records = [];
+  let payoutSkipped = 0;
+
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    const txType = typeCol ? String(r[typeCol] || "").toLowerCase() : "";
+    // Stripe balance transactions include bank payouts (transfer, not revenue)
+    if (txType === "payout") {
+      payoutSkipped += 1;
+      continue;
+    }
+    const gross = parseNumber(grossCol ? r[grossCol] : 0);
+    const fee = Math.abs(parseNumber(feeCol ? r[feeCol] : 0));
+    const net = netCol && r[netCol] !== "" ? parseNumber(r[netCol]) : gross - fee;
+    const cur =
+      curCol && r[curCol] && /^[A-Za-z]{3}$/.test(r[curCol]) ? r[curCol].toUpperCase() : "USD";
+
+    records.push({
+      id: (idCol && r[idCol]) || `STR-${i + 1}`,
+      platform: "Stripe",
+      date: normalizeDateIso(dateCol ? r[dateCol] : ""),
+      currency: cur,
+      grossOriginal: gross,
+      feeOriginal: fee,
+      taxOriginal: 0,
+      netOriginal: net,
+      item: (descCol && r[descCol]) || "Stripe Charge",
+      note: txType ? `type:${txType}` : "",
+    });
+  }
+  if (payoutSkipped > 0) {
+    warnings.push(
+      `Excluded ${payoutSkipped} Stripe bank "payout" transfer row(s) to prevent double-counting revenue.`
+    );
+  }
+  return { records, warnings };
+}
+
+function parseEtsyEn(headers, rows) {
+  const idCol = findCol(headers, ["Order ID", "Receipt ID"]);
+  const dateCol = findCol(headers, ["Sale Date", "Date"]);
+  const curCol = findCol(headers, ["Currency"]);
+  const grossCol = findCol(headers, ["Order Total", "Order Value", "Gross"]);
+  const feeCol = findCol(headers, ["Card Processing Fees", "Fees & Taxes", "Fees"]);
+  const taxCol = findCol(headers, ["Sales Tax", "Tax"]);
+  const netCol = findCol(headers, ["Order Net", "Net"]);
+  const itemCol = findCol(headers, ["Item Name", "Title", "Listing Title"]);
+
+  const records = rows.map((r, i) => {
+    const gross = parseNumber(grossCol ? r[grossCol] : 0);
+    const fee = Math.abs(parseNumber(feeCol ? r[feeCol] : 0));
+    const tax = Math.abs(parseNumber(taxCol ? r[taxCol] : 0));
+    const net = netCol && r[netCol] !== "" ? parseNumber(r[netCol]) : gross - fee - tax;
+    const cur =
+      curCol && r[curCol] && /^[A-Za-z]{3}$/.test(r[curCol]) ? r[curCol].toUpperCase() : "USD";
+    return {
+      id: (idCol && r[idCol]) || `ETSY-${i + 1}`,
+      platform: "Etsy",
+      date: normalizeDateIso(dateCol ? r[dateCol] : ""),
+      currency: cur,
+      grossOriginal: gross,
+      feeOriginal: fee,
+      taxOriginal: tax,
+      netOriginal: net,
+      item: (itemCol && r[itemCol]) || "Etsy Digital Order",
+      note: "",
+    };
+  });
+  return { records, warnings: [] };
+}
+
+function parseCustomEn(headers, rows, mapping = {}) {
+  const platformName = String(mapping.platformName || "Custom Platform").trim() || "Custom Platform";
+  const defaultCurrency = String(mapping.defaultCurrency || "USD").toUpperCase();
+  const records = rows.map((r, i) => {
+    const gross = parseNumber(mapping.grossCol ? r[mapping.grossCol] : 0);
+    const fee = Math.abs(parseNumber(mapping.feeCol ? r[mapping.feeCol] : 0));
+    const tax = Math.abs(parseNumber(mapping.taxCol ? r[mapping.taxCol] : 0));
+    const cur =
+      mapping.currencyCol && r[mapping.currencyCol] && /^[A-Za-z]{3}$/.test(r[mapping.currencyCol])
+        ? r[mapping.currencyCol].toUpperCase()
+        : defaultCurrency;
+    return {
+      id: `CUS-${i + 1}`,
+      platform: platformName,
+      date: normalizeDateIso(mapping.dateCol ? r[mapping.dateCol] : ""),
+      currency: cur,
+      grossOriginal: gross,
+      feeOriginal: fee,
+      taxOriginal: tax,
+      netOriginal: gross - fee - tax,
+      item: (mapping.itemCol && r[mapping.itemCol]) || `${platformName} Sale`,
+      note: "Custom Mapped",
+    };
+  });
+  return { records, warnings: [] };
+}
+
+function applyFxEn(records, fxConfig = {}) {
+  const baseCurrency = String(fxConfig.baseCurrency || "USD").toUpperCase();
+  const warnings = [];
+  let missingCount = 0;
+
+  const converted = records.map((r) => {
+    const { rate, source } = lookupFxRate(r.date, r.currency, fxConfig);
+    if (rate === null) {
+      missingCount += 1;
+      return {
+        ...r,
+        baseCurrency,
+        fxRate: null,
+        fxSource: source,
+        grossBase: 0,
+        feeBase: 0,
+        taxBase: 0,
+        netBase: 0,
+      };
+    }
+    const grossBase = roundCurrency(r.grossOriginal * rate, baseCurrency);
+    const feeBase = roundCurrency(r.feeOriginal * rate, baseCurrency);
+    const taxBase = roundCurrency(r.taxOriginal * rate, baseCurrency);
+    const netBase = roundCurrency(grossBase - feeBase - taxBase, baseCurrency);
+    return {
+      ...r,
+      baseCurrency,
+      fxRate: rate,
+      fxSource: source,
+      grossBase,
+      feeBase,
+      taxBase,
+      netBase,
+    };
+  });
+
+  if (missingCount > 0) {
+    warnings.push(`${missingCount} foreign-currency row(s) missing an FX rate. Upload an FX CSV or set a fixed rate.`);
+  }
+  return { records: converted, warnings };
+}
+
+function aggregateMonthlyEn(convertedRecords) {
+  const map = new Map();
+  for (const r of convertedRecords) {
+    const ym = /^\d{4}-\d{2}/.test(r.date) ? r.date.slice(0, 7) : "Unknown";
+    const key = `${ym}__${r.platform}`;
+    if (!map.has(key)) {
+      const [y, m] = ym.includes("-") ? ym.split("-").map(Number) : [0, 0];
+      const monthEnd =
+        y > 0 && m > 0
+          ? `${y}-${String(m).padStart(2, "0")}-${String(new Date(Date.UTC(y, m, 0)).getUTCDate()).padStart(2, "0")}`
+          : r.date;
+      map.set(key, {
+        yearMonth: ym,
+        monthEndDate: monthEnd,
+        platform: r.platform,
+        baseCurrency: r.baseCurrency || "USD",
+        count: 0,
+        grossBase: 0,
+        feeBase: 0,
+        taxBase: 0,
+        netBase: 0,
+      });
+    }
+    const a = map.get(key);
+    a.count += 1;
+    a.grossBase = roundCurrency(a.grossBase + r.grossBase, a.baseCurrency);
+    a.feeBase = roundCurrency(a.feeBase + r.feeBase, a.baseCurrency);
+    a.taxBase = roundCurrency(a.taxBase + r.taxBase, a.baseCurrency);
+    a.netBase = roundCurrency(a.netBase + r.netBase, a.baseCurrency);
+  }
+  return Array.from(map.values()).sort((a, b) =>
+    `${a.yearMonth}_${a.platform}`.localeCompare(`${b.yearMonth}_${b.platform}`)
+  );
+}
+
+// ============================================================================
+// 4. Accounting Exporters: QuickBooks Online / Xero / Wave / Tax-Ready Ledger
+// ============================================================================
+
+function formatUsDate(isoDate) {
+  const m = String(isoDate || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? `${m[2]}/${m[3]}/${m[1]}` : isoDate;
+}
+
+function buildAccountingLines(convertedRecords, { mode = "monthly" } = {}) {
+  const baseRows =
+    mode === "detail"
+      ? convertedRecords.map((r) => ({
+          date: r.date,
+          platform: r.platform,
+          ref: r.id,
+          gross: r.grossBase,
+          fee: r.feeBase,
+          label: `${r.platform} - ${r.item}`,
+        }))
+      : aggregateMonthlyEn(convertedRecords).map((a) => ({
+          date: a.monthEndDate,
+          platform: a.platform,
+          ref: `${a.platform.toUpperCase()}-${a.yearMonth}`,
+          gross: a.grossBase,
+          fee: a.feeBase,
+          label: `${a.platform} ${a.yearMonth} (${a.count} tx)`,
+        }));
+
+  const lines = [];
+  for (const row of baseRows) {
+    if (row.gross !== 0) {
+      lines.push({
+        date: row.date,
+        payee: row.platform,
+        ref: row.ref,
+        description: `${row.label} — Gross Revenue`,
+        amount: row.gross, // positive for revenue, negative for refund
+      });
+    }
+    if (row.fee > 0) {
+      lines.push({
+        date: row.date,
+        payee: row.platform,
+        ref: `${row.ref}-FEE`,
+        description: `${row.label} — Platform & Processing Fees`,
+        amount: -Math.abs(row.fee), // expense / outflow
+      });
+    }
+  }
+  return lines;
+}
+
+/**
+ * QuickBooks Online Bank/Transaction Import CSV (4-column format: Date,Description,Credit,Debit)
+ */
+function exportQuickBooksCsv(convertedRecords, options = {}) {
+  const lines = buildAccountingLines(convertedRecords, options);
+  const rows = [["Date", "Description", "Credit", "Debit"]];
+  for (const l of lines) {
+    rows.push([
+      formatUsDate(l.date),
+      l.description,
+      l.amount > 0 ? l.amount.toFixed(2) : "",
+      l.amount < 0 ? Math.abs(l.amount).toFixed(2) : "",
+    ]);
+  }
+  return toCsvString(rows);
+}
+
+/**
+ * Xero Standard Bank Statement Import CSV (*Date,*Amount,Payee,Description,Reference,Cheque Number)
+ */
+function exportXeroCsv(convertedRecords, options = {}) {
+  const lines = buildAccountingLines(convertedRecords, options);
+  const rows = [["*Date", "*Amount", "Payee", "Description", "Reference", "Cheque Number"]];
+  for (const l of lines) {
+    rows.push([l.date, l.amount.toFixed(2), l.payee, l.description, l.ref, ""]);
+  }
+  return toCsvString(rows);
+}
+
+/**
+ * Wave Accounting CSV (Date,Description,Amount)
+ */
+function exportWaveCsv(convertedRecords, options = {}) {
+  const lines = buildAccountingLines(convertedRecords, options);
+  const rows = [["Date", "Description", "Amount"]];
+  for (const l of lines) {
+    rows.push([l.date, l.description, l.amount.toFixed(2)]);
+  }
+  return toCsvString(rows);
+}
+
+/**
+ * Unified Tax-Ready Ledger CSV (for Excel / CPA handoff)
+ */
+function exportUnifiedLedgerEn(convertedRecords) {
+  const rows = [
+    [
+      "Transaction ID",
+      "Platform",
+      "Date (ISO)",
+      "Original Currency",
+      "Gross (Orig)",
+      "Fees (Orig)",
+      "Tax/VAT (Orig)",
+      "Net (Orig)",
+      "Base Currency",
+      "FX Rate",
+      "FX Source",
+      "Gross (Base)",
+      "Fees (Base)",
+      "Tax/VAT (Base)",
+      "Net (Base)",
+      "Item / Description",
+      "Note",
+    ],
+  ];
+  for (const r of convertedRecords) {
+    rows.push([
+      r.id,
+      r.platform,
+      r.date,
+      r.currency,
+      String(r.grossOriginal),
+      String(r.feeOriginal),
+      String(r.taxOriginal),
+      String(r.netOriginal),
+      r.baseCurrency || "USD",
+      r.fxRate !== null ? String(r.fxRate) : "",
+      r.fxSource || "",
+      String(r.grossBase),
+      String(r.feeBase),
+      String(r.taxBase),
+      String(r.netBase),
+      r.item,
+      r.note || "",
+    ]);
+  }
+  return "\uFEFF" + toCsvString(rows);
+}
+
+
+  const IS_PRO = false;
+// Browser UI Controller for CreatorCSV Local (Global English Edition)
+
+  const state = {
+    files: [],
+    fxRates: {},
+    lastRecords: [],
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmtMoney(amount, currency) {
+    const cur = currency || "USD";
+    const symMap = { USD: "$", EUR: "€", GBP: "£", CAD: "CA$", AUD: "A$", JPY: "¥" };
+    const sym = symMap[cur] || cur + " ";
+    const num = Number(amount || 0);
+    const formatted =
+      cur === "JPY"
+        ? Math.round(num).toLocaleString("en-US")
+        : num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return num < 0 ? "-" + sym + formatted.replace(/^-/, "") : sym + formatted;
+  }
+
+  function downloadBlob(data, filename, mimeType) {
+    const blob = new Blob([data], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function getFxConfig() {
+    if (!IS_PRO) {
+      return { baseCurrency: "USD", fxRates: {}, fixedRates: { USD: 1, EUR: 1.08, GBP: 1.27, CAD: 0.72, AUD: 0.65, JPY: 0.0067 } };
+    }
+    return {
+      baseCurrency: $("optBaseCur").value,
+      fxRates: state.fxRates,
+      fixedRates: {
+        USD: Number($("optUsdRate").value) || 1,
+        EUR: Number($("optEurRate").value) || 1.08,
+        GBP: Number($("optGbpRate").value) || 1.27,
+        CAD: Number($("optCadRate").value) || 0.72,
+        AUD: Number($("optAudRate").value) || 0.65,
+        JPY: Number($("optJpyRate").value) || 0.0067,
+      },
+    };
+  }
+
+  function renderFileList() {
+    const box = $("fileList");
+    box.innerHTML = "";
+    for (const f of state.files) {
+      const chip = document.createElement("div");
+      chip.className = "file-chip";
+      const left = document.createElement("div");
+      left.innerHTML =
+        "<strong>" + escapeHtml(f.name) + "</strong> " +
+        '<span class="pill">' + escapeHtml(f.selectedPlatform.toUpperCase()) + "</span> " +
+        '<span style="color:var(--muted);">(' + f.rows.length + " rows)</span>";
+      const right = document.createElement("div");
+      if (IS_PRO) {
+        const sel = document.createElement("select");
+        ["gumroad", "patreon", "stripe", "etsy", "custom"].forEach((p) => {
+          const opt = document.createElement("option");
+          opt.value = p;
+          opt.textContent = p === "custom" ? "Custom Columns" : p.toUpperCase();
+          if (f.selectedPlatform === p) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.addEventListener("change", () => {
+          f.selectedPlatform = sel.value;
+          recompute();
+        });
+        right.appendChild(sel);
+      }
+      const del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "Remove";
+      del.style.marginLeft = "6px";
+      del.addEventListener("click", () => {
+        state.files = state.files.filter((x) => x.id !== f.id);
+        recompute();
+      });
+      right.appendChild(del);
+      chip.appendChild(left);
+      chip.appendChild(right);
+      box.appendChild(chip);
+    }
+    renderCustomMappers();
+  }
+
+  function renderCustomMappers() {
+    if (!IS_PRO) return;
+    const customFiles = state.files.filter((f) => f.selectedPlatform === "custom");
+    const card = $("customMapperCard");
+    const body = $("customMapperBody");
+    if (customFiles.length === 0) {
+      card.classList.add("hidden");
+      body.innerHTML = "";
+      return;
+    }
+    card.classList.remove("hidden");
+    body.innerHTML = "";
+    for (const f of customFiles) {
+      const wrap = document.createElement("div");
+      wrap.style.cssText = "border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:10px;";
+      const h = document.createElement("div");
+      h.style.cssText = "font-weight:700; margin-bottom:8px; font-size:0.88rem;";
+      h.textContent = "File: " + f.name;
+      wrap.appendChild(h);
+
+      const grid = document.createElement("div");
+      grid.className = "field-grid";
+      const fields = [
+        ["platformName", "Platform Name", "text"],
+        ["defaultCurrency", "Default Currency (USD/EUR)", "text"],
+        ["dateCol", "Date Column", "select"],
+        ["grossCol", "Gross Sales Column", "select"],
+        ["feeCol", "Fee Column", "select"],
+        ["taxCol", "Tax/VAT Column (Optional)", "select"],
+        ["itemCol", "Item/Description (Optional)", "select"],
+      ];
+      for (const [key, labelText, kind] of fields) {
+        const lbl = document.createElement("label");
+        lbl.className = "field";
+        lbl.textContent = labelText;
+        if (kind === "text") {
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.value = f.customMapping[key] || (key === "defaultCurrency" ? "USD" : "Custom");
+          inp.addEventListener("input", () => {
+            f.customMapping[key] = inp.value;
+            recompute();
+          });
+          lbl.appendChild(inp);
+        } else {
+          const sel = document.createElement("select");
+          const empty = document.createElement("option");
+          empty.value = "";
+          empty.textContent = "(None)";
+          sel.appendChild(empty);
+          for (const col of f.headers) {
+            const opt = document.createElement("option");
+            opt.value = col;
+            opt.textContent = col;
+            if (f.customMapping[key] === col) opt.selected = true;
+            sel.appendChild(opt);
+          }
+          sel.addEventListener("change", () => {
+            f.customMapping[key] = sel.value;
+            recompute();
+          });
+          lbl.appendChild(sel);
+        }
+        grid.appendChild(lbl);
+      }
+      wrap.appendChild(grid);
+      body.appendChild(wrap);
+    }
+  }
+
+  function recompute() {
+    renderFileList();
+    const allRaw = [];
+    const warnings = [];
+    const fxConfig = getFxConfig();
+
+    for (const f of state.files) {
+      if (!IS_PRO && f.selectedPlatform !== "gumroad") {
+        warnings.push("Free Lite Edition supports Gumroad CSV only. Skipped " + f.name + " (upgrade to Pro for all platforms).");
+        continue;
+      }
+      let res;
+      if (f.selectedPlatform === "gumroad") res = parseGumroadEn(f.headers, f.rows);
+      else if (f.selectedPlatform === "patreon") res = parsePatreonEn(f.headers, f.rows);
+      else if (f.selectedPlatform === "stripe") res = parseStripeEn(f.headers, f.rows);
+      else if (f.selectedPlatform === "etsy") res = parseEtsyEn(f.headers, f.rows);
+      else res = parseCustomEn(f.headers, f.rows, f.customMapping);
+      allRaw.push(...res.records);
+      warnings.push(...res.warnings);
+    }
+
+    const fxRes = applyFxEn(allRaw, fxConfig);
+    state.lastRecords = fxRes.records;
+    warnings.push(...fxRes.warnings);
+
+    const alertBox = $("alerts");
+    alertBox.innerHTML = "";
+    if (state.lastRecords.length > 0 && warnings.length === 0) {
+      const ok = document.createElement("div");
+      ok.className = "alert ok";
+      ok.textContent = "All records normalized and reconciled cleanly (0 errors).";
+      alertBox.appendChild(ok);
+    }
+    for (const w of warnings) {
+      const div = document.createElement("div");
+      div.className = "alert";
+      div.textContent = "Notice: " + w;
+      alertBox.appendChild(div);
+    }
+
+    let gross = 0, fee = 0, net = 0;
+    for (const r of state.lastRecords) {
+      gross += r.grossBase;
+      fee += r.feeBase;
+      net += r.netBase;
+    }
+    $("kpiCount").textContent = state.lastRecords.length.toLocaleString("en-US");
+    $("kpiGross").textContent = fmtMoney(gross, fxConfig.baseCurrency);
+    $("kpiFee").textContent = fmtMoney(fee, fxConfig.baseCurrency);
+    $("kpiNet").textContent = fmtMoney(net, fxConfig.baseCurrency);
+
+    const hasData = state.lastRecords.length > 0;
+    $("btnExportUnified").disabled = !hasData;
+    if (IS_PRO) {
+      $("btnExportQB").disabled = !hasData;
+      $("btnExportXero").disabled = !hasData;
+      $("btnExportWave").disabled = !hasData;
+    }
+
+    const summary = aggregateMonthlyEn(state.lastRecords);
+    const sBody = $("summaryTbody");
+    if (summary.length === 0) {
+      sBody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">Drop CSV files above or click "Load Sample Data"</td></tr>';
+    } else {
+      sBody.innerHTML = summary
+        .map(
+          (a) =>
+            "<tr><td>" + escapeHtml(a.yearMonth) + "</td><td>" + escapeHtml(a.platform) +
+            '</td><td class="num">' + a.count +
+            '</td><td class="num">' + fmtMoney(a.grossBase, a.baseCurrency) +
+            '</td><td class="num">' + fmtMoney(a.feeBase, a.baseCurrency) +
+            '</td><td class="num"><strong>' + fmtMoney(a.netBase, a.baseCurrency) + "</strong></td></tr>"
+        )
+        .join("");
+    }
+
+    const dBody = $("detailTbody");
+    if (state.lastRecords.length === 0) {
+      dBody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted);">No records</td></tr>';
+    } else {
+      dBody.innerHTML = state.lastRecords
+        .slice(0, 50)
+        .map(
+          (r) =>
+            "<tr><td>" + escapeHtml(r.date) + "</td><td>" + escapeHtml(r.platform) +
+            "</td><td>" + escapeHtml(r.id) + "</td><td>" + escapeHtml(r.currency) +
+            '</td><td class="num">' + r.grossOriginal.toFixed(2) +
+            '</td><td class="num">' + fmtMoney(r.grossBase, r.baseCurrency) +
+            '</td><td class="num">' + fmtMoney(r.feeBase, r.baseCurrency) +
+            '</td><td class="num">' + fmtMoney(r.netBase, r.baseCurrency) +
+            "</td><td>" + escapeHtml(r.item + (r.note ? " (" + r.note + ")" : "")) + "</td></tr>"
+        )
+        .join("");
+    }
+  }
+
+  async function addFiles(fileList) {
+    for (const file of fileList) {
+      const { text, encoding } = decodeCsvBytes(await file.arrayBuffer());
+      const { headers, rows } = parseCsvText(text);
+      const detected = detectPlatformEn(headers);
+      state.files.push({
+        id: String(Date.now() + Math.random()),
+        name: file.name,
+        encoding,
+        headers,
+        rows,
+        selectedPlatform: detected,
+        customMapping: {
+          platformName: file.name.replace(/\.csv$/i, ""),
+          defaultCurrency: "USD",
+          dateCol: headers[0] || "",
+          grossCol: headers[1] || "",
+          feeCol: headers[2] || "",
+          taxCol: "",
+          itemCol: "",
+        },
+      });
+    }
+    recompute();
+  }
+
+  function loadSampleData() {
+    state.files = [];
+    const samples = [
+      {
+        name: "sample_gumroad_sales.csv",
+        text: [
+          "Purchase ID,Created At,Item Name,Currency,Price ($),Gumroad Fee ($),Net Total ($),Refunded",
+          "GR-101,2026-01-14T16:20:00Z,Indie UI Kit Pro,USD,39.00,4.40,34.60,false",
+          "GR-102,2026-02-09T09:10:00Z,Indie UI Kit Pro,USD,39.00,4.40,34.60,false",
+        ].join("\n"),
+      },
+    ];
+    if (IS_PRO) {
+      samples.push({
+        name: "sample_stripe_balance.csv",
+        text: [
+          "id,Type,Created (UTC),Currency,Amount,Fee,Net,Description",
+          "txn_001,charge,2026-01-18 14:00:00,USD,49.00,1.72,47.28,Annual Pro License",
+          "txn_002,payout,2026-01-25 08:00:00,USD,-47.28,0.00,-47.28,STRIPE PAYOUT",
+          "txn_003,charge,2026-02-11 11:30:00,EUR,29.00,1.15,27.85,EU Digital Pack",
+        ].join("\n"),
+      });
+      samples.push({
+        name: "sample_patreon_payouts.csv",
+        text: [
+          "Month,Currency,Finalized earnings,Total payout,Payout fees",
+          "2026-01,USD,240.00,235.00,5.00",
+          "2026-02,USD,310.00,305.00,5.00",
+        ].join("\n"),
+      });
+    }
+    for (const s of samples) {
+      const { headers, rows } = parseCsvText(s.text);
+      const detected = detectPlatformEn(headers);
+      state.files.push({
+        id: String(Date.now() + Math.random()),
+        name: s.name,
+        encoding: "utf-8",
+        headers,
+        rows,
+        selectedPlatform: detected,
+        customMapping: { platformName: "Sample", defaultCurrency: "USD" },
+      });
+    }
+    recompute();
+  }
+
+  const dropzone = $("dropzone");
+  const fileInput = $("fileInput");
+  dropzone.addEventListener("click", () => fileInput.click());
+  dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+  dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+  dropzone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropzone.classList.remove("dragover");
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) addFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener("change", () => {
+    if (fileInput.files && fileInput.files.length > 0) {
+      addFiles(fileInput.files);
+      fileInput.value = "";
+    }
+  });
+
+  $("btnSample").addEventListener("click", loadSampleData);
+  $("btnClear").addEventListener("click", () => { state.files = []; recompute(); });
+
+  if (IS_PRO) {
+    ["optBaseCur", "optMode", "optUsdRate", "optEurRate", "optGbpRate", "optCadRate", "optAudRate", "optJpyRate"].forEach((id) => {
+      $(id).addEventListener("change", recompute);
+    });
+    $("fxInput").addEventListener("change", async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const { text } = decodeCsvBytes(await f.arrayBuffer());
+      state.fxRates = parseFxRateCsv(text);
+      const curs = Object.keys(state.fxRates);
+      $("fxStatus").textContent =
+        curs.length > 0
+          ? "Loaded FX table: " + curs.map((c) => c + " (" + state.fxRates[c].size + " days)").join(", ")
+          : "No valid currency columns found (expected Date,EUR,GBP...)";
+      recompute();
+    });
+  }
+
+  const stamp = () => new Date().toISOString().slice(0, 10).replace(/-/g, "");
+  $("btnExportUnified").addEventListener("click", () => {
+    downloadBlob(exportUnifiedLedgerEn(state.lastRecords), "creatorcsv_unified_" + stamp() + ".csv", "text/csv;charset=utf-8");
+  });
+  if (IS_PRO) {
+    $("btnExportQB").addEventListener("click", () => {
+      downloadBlob(exportQuickBooksCsv(state.lastRecords, { mode: $("optMode").value }), "creatorcsv_quickbooks_" + stamp() + ".csv", "text/csv;charset=utf-8");
+    });
+    $("btnExportXero").addEventListener("click", () => {
+      downloadBlob(exportXeroCsv(state.lastRecords, { mode: $("optMode").value }), "creatorcsv_xero_" + stamp() + ".csv", "text/csv;charset=utf-8");
+    });
+    $("btnExportWave").addEventListener("click", () => {
+      downloadBlob(exportWaveCsv(state.lastRecords, { mode: $("optMode").value }), "creatorcsv_wave_" + stamp() + ".csv", "text/csv;charset=utf-8");
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
