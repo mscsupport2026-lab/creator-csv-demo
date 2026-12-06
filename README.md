@@ -1,5 +1,23 @@
 # CreatorCSV Local — 100% Offline Gumroad / Patreon / Stripe / Etsy CSV Converter (QuickBooks, Xero, Wave)
 
+> **Free vs. Paid — please read first:** CreatorCSV Local is **not a fully free tool**.
+> The **Free Lite** version ($0+ on Gumroad) is a **web demo for Gumroad CSVs only** — clean one platform's sales CSV and export a tax-ready ledger, free, in your browser.
+> The full **CreatorCSV Local Pro ($29 one-time, no subscription)** adds Patreon, Stripe and Etsy, a universal column mapper, multi-currency FX, and 1-click QuickBooks Online / Xero / Wave exports, plus a standalone offline `.html` file.
+>
+> - ▶️ **Try Free Lite ($0+) — live demo:** https://mscsupport2026-lab.github.io/creator-csv-demo/
+> - 🛒 **Get CreatorCSV Local Pro ($29 one-time) on Gumroad:** https://mscassist.gumroad.com/l/ubtuhq
+
+## Free Lite ($0+) vs. Pro ($29) — at a glance
+
+| | Free Lite ($0+) | CreatorCSV Local Pro ($29 one-time) |
+|---|---|---|
+| Gumroad CSV fee split & refunds | ✅ | ✅ |
+| Patreon / Stripe / Etsy | — | ✅ |
+| QuickBooks / Xero / Wave export | — | ✅ |
+| Universal column mapper / FX engine | — | ✅ |
+| Standalone offline `.html` file | Web demo only | ✅ Included |
+| Monthly fee | $0 | $0 — one-time payment only |
+
 **Clean creator sales CSVs directly in your browser with zero cloud uploads and zero monthly subscriptions.**
 
 - **Try the Free 1-Click Live Demo (Gumroad CSV Cleaner):** [https://mscsupport2026-lab.github.io/creator-csv-demo/](https://mscsupport2026-lab.github.io/creator-csv-demo/)
@@ -13,7 +31,7 @@ Indie hackers, digital product creators, and freelancers often face two painful 
 1. Pay **$15–$30/month forever** for cloud bookkeeping connectors just to clean a few platform CSVs.
 2. Upload sensitive revenue exports to random online converters—or fight broken formulas in Excel for hours.
 
-**CreatorCSV Local** runs as a **single self-contained HTML file** enforced with `Content-Security-Policy: default-src 'none'`. Even in airplane mode, your sales CSVs never leave your device.
+**CreatorCSV Local** runs as a **single self-contained HTML file** enforced with `Content-Security-Policy: default-src 'none'`. A local file that reads and transforms your sales data entirely inside your browser—even in airplane mode.
 
 ---
 
@@ -37,17 +55,16 @@ Indie hackers, digital product creators, and freelancers often face two painful 
 ## Quick Start (Live Demo)
 
 1. Open the [Live Demo](https://mscsupport2026-lab.github.io/creator-csv-demo/).
-2. Click **"Load Sample Data"** (or drag & drop your own Gumroad CSV).
-3. Inspect the automatically separated Gross Revenue, Platform Fees, Refund flags, and Net Payout, then download the Tax-Ready Ledger CSV.
-
-Need multi-platform consolidation and direct QuickBooks / Xero / Wave exports?
+2. Click **"Try Sample Data"** to see a full Gumroad sales CSV instantly cleaned, with fees split and a tax-ready ledger exported—or drag & drop your own Gumroad sales CSV file.
+3. Need multi-platform consolidation and direct QuickBooks / Xero / Wave exports?
 **[Download CreatorCSV Local Pro ($29 One-Time) on Gumroad →](https://mscassist.gumroad.com/l/ubtuhq)**
 
 ---
 
-## Privacy & Disclaimer
+## Limitations & Disclaimer
 
-- **Zero Network Calls:** Enforced strictly at the browser level via `Content-Security-Policy: default-src 'none'`.
-- **Not Tax Advice:** This tool is strictly a local CSV formatting and reconciliation utility. Always verify imported ledger totals and tax classifications with a qualified CPA or tax professional.
+- Supports Gumroad, Patreon, Stripe, and Etsy CSV exports, plus custom CSVs via the Universal Column Mapper (Pro).
+- Uses `papaparse` (MIT License) bundled locally.
+- Strictly a data conversion utility—does not provide tax or accounting advice.
 
 Built by **MG Ventures**.
