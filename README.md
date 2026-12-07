@@ -18,6 +18,8 @@
 | Standalone offline `.html` file | Web demo only | ✅ Included |
 | Monthly fee | $0 | $0 — one-time payment only |
 
+![CreatorCSV Lite vs Pro comparison](assets/gallery_creatorcsv_lite_vs_pro_en.jpg)
+
 **Clean creator sales CSVs directly in your browser with zero cloud uploads and zero monthly subscriptions.**
 
 - **Try the Free 1-Click Live Demo (Gumroad CSV Cleaner):** [https://mscsupport2026-lab.github.io/creator-csv-demo/](https://mscsupport2026-lab.github.io/creator-csv-demo/)
