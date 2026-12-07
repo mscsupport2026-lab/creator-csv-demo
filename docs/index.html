@@ -65,6 +65,9 @@
   .btn-cta-sec { display: inline-block; background: rgba(255,255,255,0.12); color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 0.86rem; border: 1px solid rgba(255,255,255,0.3); }
   .demo-banner { background: #ecfdf5; border: 1px solid #34d399; color: #065f46; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.84rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
   .demo-banner a { color: #065f46; font-weight: 800; }
+  .demo-footer { margin-top: 16px; padding: 12px 14px; text-align: center; font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; }
+  .demo-footer a { color: #1d4ed8; font-weight: 700; text-decoration: none; }
+  .demo-footer a:hover { text-decoration: underline; }
 
 </style>
 </head>
@@ -84,7 +87,11 @@
 <main>
   <div class="demo-banner">
     <span><strong>Live 1-Click Offline Demo (Free Lite):</strong> Click <em>"Load Sample Data"</em> or drop your own Gumroad CSV below. 100% browser-local (<code>CSP default-src 'none'</code>).</span>
-    <a href="https://mscassist.gumroad.com/l/ubtuhq" target="_blank" rel="noopener noreferrer">Get Full Pro Edition ($29 One-Time) →</a>
+    <span style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+      <a href="https://github.com/mscsupport2026-lab/creator-csv-demo" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      <a href="https://mscassist.gumroad.com/l/creatorcsv-lite" target="_blank" rel="noopener noreferrer">Free Offline Lite ($0+)</a>
+      <a href="https://mscassist.gumroad.com/l/ubtuhq" target="_blank" rel="noopener noreferrer">Get Full Pro ($29) →</a>
+    </span>
   </div>
   <div class="grid grid-2">
     <section class="card">
@@ -134,7 +141,8 @@
     </p>
     <div class="upsell-actions">
       <a class="btn-cta-pro" href="https://mscassist.gumroad.com/l/ubtuhq" target="_blank" rel="noopener noreferrer">Get CreatorCSV Local Pro ($29 One-Time) on Gumroad →</a>
-      <a class="btn-cta-sec" href="#dropzone">Keep Testing Free Gumroad Demo ↑</a>
+      <a class="btn-cta-sec" href="https://mscassist.gumroad.com/l/creatorcsv-lite" target="_blank" rel="noopener noreferrer">Download Free Offline Lite ($0+)</a>
+      <a class="btn-cta-sec" href="https://github.com/mscsupport2026-lab/creator-csv-demo" target="_blank" rel="noopener noreferrer">View GitHub Repo</a>
     </div>
   </section>
 
@@ -143,6 +151,15 @@
     1. <strong>Zero Network Transmission</strong>: This single HTML file enforces <code>Content-Security-Policy: default-src 'none'</code>. Your financial CSV files stay strictly on your own computer and work completely offline.<br>
     2. <strong>Not Tax Advice</strong>: This software is strictly a CSV formatting and aggregation utility. Always verify imported ledger totals, tax treatments, and FX accounting methods with a qualified CPA or tax professional before filing.
   </div>
+  <footer class="demo-footer">
+    <a href="https://github.com/mscsupport2026-lab/creator-csv-demo" target="_blank" rel="noopener noreferrer">GitHub Repo &amp; README</a>
+    <span>·</span>
+    <a href="https://mscassist.gumroad.com/l/creatorcsv-lite" target="_blank" rel="noopener noreferrer">Download Free Offline Lite ($0+)</a>
+    <span>·</span>
+    <a href="https://mscassist.gumroad.com/l/ubtuhq" target="_blank" rel="noopener noreferrer">CreatorCSV Local Pro ($29 One-Time)</a>
+    <span>·</span>
+    <a href="https://mscsupport2026-lab.github.io/?lang=en" target="_blank" rel="noopener noreferrer">MG Ventures Offline Tools Hub</a>
+  </footer>
 </main>
 <script>
 (function() {
