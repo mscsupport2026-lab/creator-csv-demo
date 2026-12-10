@@ -24,6 +24,8 @@
 
 - **Try the Free 1-Click Live Demo (Gumroad CSV Cleaner):** [https://mscsupport2026-lab.github.io/creator-csv-demo/](https://mscsupport2026-lab.github.io/creator-csv-demo/)
 - **Get the Full Offline Pro Edition ($29 One-Time on Gumroad):** [https://mscassist.gumroad.com/l/ubtuhq](https://mscassist.gumroad.com/l/ubtuhq)
+- 🧮 **Free 3-Year Bookkeeping Cost Watch (QBO vs. Xero vs. Wave vs. FreshBooks):** https://mscsupport2026-lab.github.io/bookkeeping-cost-watch/
+- 📊 **Global Creator & MoR Fee Watch (Lemon Squeezy Sunset Edition):** https://mscsupport2026-lab.github.io/fee-watch-en/
 
 ---
 
