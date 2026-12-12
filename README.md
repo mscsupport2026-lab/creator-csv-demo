@@ -1,74 +1,63 @@
-# CreatorCSV Local — 100% Offline Gumroad / Patreon / Stripe / Etsy CSV Converter (QuickBooks, Xero, Wave)
+# CreatorCSV Local — 100% Offline Gumroad / Stripe / Patreon / Etsy CSV Converter
 
-> **Free vs. Paid — please read first:** CreatorCSV Local is **not a fully free tool**.
-> The **Free Lite** version ($0+ on Gumroad) is a **web demo for Gumroad CSVs only** — clean one platform's sales CSV and export a tax-ready ledger, free, in your browser.
-> The full **CreatorCSV Local Pro ($29 one-time, no subscription)** adds Patreon, Stripe and Etsy, a universal column mapper, multi-currency FX, and 1-click QuickBooks Online / Xero / Wave exports, plus a standalone offline `.html` file.
->
-> - ▶️ **Try Free Lite ($0+) — live demo:** https://mscsupport2026-lab.github.io/creator-csv-demo/
-> - 🛒 **Get CreatorCSV Local Pro ($29 one-time) on Gumroad:** https://mscassist.gumroad.com/l/ubtuhq
+**Reconcile multi-platform creator sales CSVs into QuickBooks Online, Xero, Wave, and a Tax-Ready Unified Ledger directly in your browser — with zero cloud uploads and zero monthly subscriptions.**
 
-## Free Lite ($0+) vs. Pro ($29) — at a glance
+- 🚀 **[Try the Free 1-Click Live Demo (No Signup · Gumroad CSV Cleaner)](https://mscsupport2026-lab.github.io/creator-csv-demo/)**
+- 🆓 **[Grab Free Offline Lite HTML ($0+ on Gumroad — enter `0` for free)](https://mscassist.gumroad.com/l/creatorcsv-lite)**
+- 💼 **[Get CreatorCSV Local Pro ($29 One-Time · Unlimited Rows, Stripe Dedup & Multi-Currency FX)](https://mscassist.gumroad.com/l/ubtuhq)**
 
-| | Free Lite ($0+) | CreatorCSV Local Pro ($29 one-time) |
-|---|---|---|
-| Gumroad CSV fee split & refunds | ✅ | ✅ |
-| Patreon / Stripe / Etsy | — | ✅ |
-| QuickBooks / Xero / Wave export | — | ✅ |
-| Universal column mapper / FX engine | — | ✅ |
-| Standalone offline `.html` file | Web demo only | ✅ Included |
-| Monthly fee | $0 | $0 — one-time payment only |
-
-![CreatorCSV Lite vs Pro comparison](assets/gallery_creatorcsv_lite_vs_pro_en.jpg)
-
-**Clean creator sales CSVs directly in your browser with zero cloud uploads and zero monthly subscriptions.**
-
-- **Try the Free 1-Click Live Demo (Gumroad CSV Cleaner):** [https://mscsupport2026-lab.github.io/creator-csv-demo/](https://mscsupport2026-lab.github.io/creator-csv-demo/)
-- **Get the Full Offline Pro Edition ($29 One-Time on Gumroad):** [https://mscassist.gumroad.com/l/ubtuhq](https://mscassist.gumroad.com/l/ubtuhq)
-- 🧮 **Free 3-Year Bookkeeping Cost Watch (QBO vs. Xero vs. Wave vs. FreshBooks):** https://mscsupport2026-lab.github.io/bookkeeping-cost-watch/
-- 📊 **Global Creator & MoR Fee Watch (Lemon Squeezy Sunset Edition):** https://mscsupport2026-lab.github.io/fee-watch-en/
+![CreatorCSV Local Offline Preview](assets/creatorcsv-preview.png)
 
 ---
 
-## Why We Built This
+## Verify Zero Cloud Uploads in 5 Seconds
 
-Indie hackers, digital product creators, and freelancers often face two painful choices at tax time:
-1. Pay **$15–$30/month forever** for cloud bookkeeping connectors just to clean a few platform CSVs.
-2. Upload sensitive revenue exports to random online converters—or fight broken formulas in Excel for hours.
+Every edition of CreatorCSV Local is an ultra-lightweight **48 KB self-contained single HTML file** (zero external dependencies) locked down at the browser layer by:
 
-**CreatorCSV Local** runs as a **single self-contained HTML file** enforced with `Content-Security-Policy: default-src 'none'`. A local file that reads and transforms your sales data entirely inside your browser—even in airplane mode.
+```html
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+```
+
+Open **DevTools → Network** (or turn on Airplane Mode / run from `file://`), load the sample CSV or your own revenue export, and verify **0 outbound requests & 0 bytes sent**.
 
 ---
 
-## Free Live Demo (Lite) vs. Full Offline Pro ($29 One-Time)
+## Why One-Time $29 Beats $20–$59/mo Accounting Subscriptions
 
-| Feature | Free Web Demo (Lite) | CreatorCSV Local Pro ($29 One-Time) |
+- Cloud CSV connectors and bookkeeping SaaS suites cost **$20–$59/mo** (`$1,311–$1,982` over 3 years on QuickBooks Online / Xero after the 3-month intro promo cliff).
+- Pairing **Wave Starter (`$0` + verified manual CSV import)** with **CreatorCSV Local Pro (`$29` one-time)** saves up to **`$1,953` over 3 years** — with zero expiring OAuth bank feeds.
+- *(Compare all 13 US plans yourself in our verified Dec 2026 **[Bookkeeping 3-Year True Cost Watch](https://mscsupport2026-lab.github.io/bookkeeping-cost-watch/)** and **[Global Creator & MoR Fee Watch (Lemon Squeezy Sunset Edition)](https://mscsupport2026-lab.github.io/fee-watch-en/)**.)*
+
+---
+
+## Free Demo & Lite ($0+) vs. Full Offline Pro ($29 One-Time)
+
+| Feature | Free Demo / Lite ($0+) | CreatorCSV Local Pro ($29 One-Time) |
 | :--- | :---: | :---: |
-| 100% Browser-Local / Zero Cloud Uploads (`CSP: default-src 'none'`) | Yes | Yes |
+| 100% Browser-Local / Zero Cloud Uploads (`CSP: connect-src 'none'`) | Yes | Yes |
 | Gumroad Sales CSV Fee Split & `Refunded=true` Detection | Yes | Yes |
 | Tax-Ready Unified Ledger CSV Export | Yes | Yes |
 | **Patreon** Monthly Payouts + Payout Fee Split | — | **Yes** |
-| **Stripe** Balance CSV + **Auto-Exclude Bank Payouts** (no double-counting) | — | **Yes** |
+| **Stripe** Balance CSV + **Auto-Exclude Bank Payouts** (Prevents Double-Counting) | — | **Yes** |
 | **Etsy** Sold Orders + Processing Fee Separation | — | **Yes** |
-| **Universal Custom Column Mapper** (Ko-fi, Lemon Squeezy, Shopify, etc.) | — | **Yes** |
-| **Multi-Currency FX Engine** (USD/EUR/GBP/CAD/AUD/JPY + daily historical FX CSV) | — | **Yes** |
+| **Universal Custom Column Mapper** (Ko-fi, Lemon Squeezy, Paddle, Shopify, etc.) | — | **Yes** |
+| **Multi-Currency Historical FX Engine** (USD / EUR / GBP / CAD / AUD / JPY) | — | **Yes** |
 | **QuickBooks Online / Xero / Wave** 1-Click Accounting CSV Exports | — | **Yes** |
-| Runs Offline Forever as a Local `.html` File (Windows / macOS / Linux) | Web Demo | **Included** |
+| Standalone Offline `.html` File (Win / Mac / Linux · Free v1.x Updates) | Lite HTML ($0+) | **Pro HTML + 14-Day Bug-Fix or Refund Guarantee** |
 
 ---
 
-## Quick Start (Live Demo)
+## Honest Limitations & Disclaimer
 
-1. Open the [Live Demo](https://mscsupport2026-lab.github.io/creator-csv-demo/).
-2. Click **"Try Sample Data"** to see a full Gumroad sales CSV instantly cleaned, with fees split and a tax-ready ledger exported—or drag & drop your own Gumroad sales CSV file.
-3. Need multi-platform consolidation and direct QuickBooks / Xero / Wave exports?
-**[Download CreatorCSV Local Pro ($29 One-Time) on Gumroad →](https://mscassist.gumroad.com/l/ubtuhq)**
+- Strictly a local CSV cleaner, deduplicator, FX converter, and accounting-format exporter — does not connect via live OAuth/bank APIs and does not provide tax or CPA advice.
+- Always verify imported ledger totals and tax classifications with your accountant.
 
 ---
 
-## Limitations & Disclaimer
+## More Zero-Network Tools by MG Ventures (14 Free-to-Try Tools)
 
-- Supports Gumroad, Patreon, Stripe, and Etsy CSV exports, plus custom CSVs via the Universal Column Mapper (Pro).
-- Uses `papaparse` (MIT License) bundled locally.
-- Strictly a data conversion utility—does not provide tax or accounting advice.
-
-Built by **MG Ventures**.
+- 🧮 **[Global Creator & MoR Fee Watch DB (Lemon Squeezy Mar 2027 Sunset / Paddle vs. Stripe MoR)](https://mscsupport2026-lab.github.io/fee-watch-en/)**
+- 📊 **[Freelancer Bookkeeping 3-Year True Cost Watch (QuickBooks / Xero / Wave / FreshBooks)](https://mscsupport2026-lab.github.io/bookkeeping-cost-watch/)**
+- 🔍 **[DiffLocal — 100% Offline Word (.docx) ↔ PDF Contract Diff ($29 Launch Offer w/ `PHLAUNCH`)](https://mscsupport2026-lab.github.io/difflocal-demo/)**
+- 🛠️ **[MG Ventures Offline Local Tools Hub (All 14 Free-to-Try Tools)](https://mscsupport2026-lab.github.io/?lang=en)**
