@@ -1,5 +1,9 @@
 # CreatorCSV Local — 100% Offline Gumroad / Stripe / Patreon / Etsy CSV Converter
 
+![CreatorCSV Local Pro 6-Second Offline Demo](https://raw.githubusercontent.com/mscsupport2026-lab/creator-csv-demo/main/assets/demo_creatorcsv_en.gif)
+
+> **▶ Try Free Offline (0 Bytes Sent):** [1-Click Live Web Demo](https://mscsupport2026-lab.github.io/creator-csv-demo/) · [Download Free Lite ($0) or Pro ($29 One-Time) on Gumroad](https://mscassist.gumroad.com/l/ubtuhq)
+
 **Reconcile multi-platform creator sales CSVs into QuickBooks Online, Xero, Wave, and a Tax-Ready Unified Ledger directly in your browser — with zero cloud uploads and zero monthly subscriptions.**
 
 - 🚀 **[Try the Free 1-Click Live Demo (No Signup · Gumroad CSV Cleaner)](https://mscsupport2026-lab.github.io/creator-csv-demo/)**
